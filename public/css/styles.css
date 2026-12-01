@@ -247,6 +247,13 @@ a:hover {
 header {
     padding: 1.5em 0;
 }
+.star {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 100px;
+    height: 100px;
+}
 
 .job {
     margin-bottom: 5px;

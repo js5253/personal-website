@@ -27,8 +27,15 @@
     --absolute-color: rgb(42, 42, 42);
 
 }
+
 .project-highlight {
-    height: 80vh; background: white; margin: 30px 0; color: black; padding: 3em; border-radius: 25px;;
+    height: 80vh;
+    background: white;
+    margin: 30px 0;
+    color: black;
+    padding: 3em;
+    border-radius: 25px;
+    ;
 }
 
 html {
@@ -135,6 +142,31 @@ h1 {
     font-size: 3.3rem;
     font-style: italic;
     font-weight: 600;
+
+
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+main h1 {
+    background: rgba(from var(--background-color) r g b / 0.6);
+    padding: 25px;
+    color: black;
+    border-radius: 25px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+    min-height: 300px;
+    color: var(--text-color);
+
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 h2 {
@@ -204,7 +236,7 @@ a:link {
 .button-container {
     display: flex;
     flex-direction: row;
-    gap: 8px;
+    gap: 12px;
     align-items: center;
 
     button {
@@ -222,12 +254,7 @@ a:link {
 }
 
 #project-screenshot {
-    width: 800px;
-    height: 600px;
     background: white;
-    position: absolute;
-    top: 0;
-    right: 0;
     border-radius: 25px;
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
@@ -322,10 +349,32 @@ header {
 
     }
 
+    #project-header {
+        justify-content: space-between;
+        flex-direction: row;
+        min-height: 70vh;
+
+
+    }
+
     nav ul,
     #project-filter ul {
         flex-direction: row;
         gap: 10px;
+    }
+    #project-screenshot {
+        height: 500px;
+
+    }
+}
+
+#project-header {
+    display: flex;
+    flex-direction: row;
+    gap: 2em;
+    #project-screenshot {
+        width: 100%;
+        aspect-ratio: 1/1.2;
     }
 }
 
