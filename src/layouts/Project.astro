@@ -35,20 +35,25 @@ const { Content } = await render(entry);
     <div class="translucent">
     <Header transition:persist/>
     </div>
-    <section style="position: relative; height: 70vh">
+    <main>
+    <header id="project-header">
+        <div>
     <h3>{frontmatter.title}</h3>
     <h4>{frontmatter.subtitle}</h4>
     <div class="button-container">
-        <button>Check it out</button>
-        <span class="scroll-hint">Or keep scrolling to view details...</span>
+        {frontmatter.downloadLink && <button>Download</button>}
+        {frontmatter.codeLink && <button>View on GitHub</button>}
+        <span class="scroll-hint">keep scrolling to view details...</span>
+    </div>
     </div>
     <div id="project-screenshot"></div>
-    </section>
+</header>
     <Content>
         components={{h1: ProjectHighlightSection}}
     </Content>
 
     <script is:inline src="/js/darkMode.js"></script>
+    </main>
 </body>
 
 </html>
