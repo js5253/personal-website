@@ -17,7 +17,7 @@ title: "Projects"
 </div> -->
     {projects.map(project => (
     <div class="project" data-type={project.data.type} id={project.data.title}>
-        <img width="100" height="100" src="/img/star.svg" class="star"/>
+        {project.data.featuredProject &&<img width="100" height="100" src="/img/star.svg" class="star"/>}
         {project.data.type != "independent" && <span class="job-project-chip">Part Of: <a href={`/work-experience#${project.data.type}`}>{project.data.type}</a></span>}
         {project.data.featuredProject ? <h4><a href={`/projects/${project.id}`}>{project.data.title}</a></h4> : <h4>{project.data.title}</h4>}
         <p class="tagline">{project.data.subtitle}</p>
