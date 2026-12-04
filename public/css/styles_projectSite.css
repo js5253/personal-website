@@ -30,12 +30,12 @@
 
 .project-highlight {
     height: 80vh;
-    background: white;
     margin: 30px 0;
     color: black;
     padding: 3em;
     border-radius: 25px;
-    ;
+    background-color: color-mix(in srgb, var(--grid-color), black 32%);
+    
 }
 
 html {
@@ -185,7 +185,7 @@ h3 {
 }
 
 h4 {
-    font-size: 5rem;
+    font-size: 4rem;
     max-width: 1400px;
     font-weight: normal;
 }
@@ -254,7 +254,7 @@ a:link {
 }
 
 #project-screenshot {
-    background: white;
+    background: var(--absolute-color);
     border-radius: 25px;
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }

@@ -1,13 +1,11 @@
 ---
 import { getEntry, render } from "astro:content";
 // import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-const { frontmatter, title, subtitle, slots } = Astro.props;
+const { frontmatter, title, subtitle, slots, id } = Astro.props;
 
 import ClientRouter from "astro/components/ClientRouter.astro";
 import Header from "../components/Header.astro";
-import NavBar from "../components/NavBar.astro";
 import ProjectHighlightSection from "../components/ProjectHighlightSection.astro";
-const { id } = Astro.params;
 const entry = await getEntry('project', 'dict')
 // const processor = await createMarkdownProcessor()
 const { Content } = await render(entry);
@@ -36,7 +34,7 @@ const { Content } = await render(entry);
     <Header transition:persist/>
     </div>
     <main>
-        <a href="/projects">Return to all projects</a>
+        <a href="/projects">&larr; Return to all projects</a>
     <header id="project-header">
         <div>
     <h3>{frontmatter.title}</h3>
@@ -52,6 +50,13 @@ const { Content } = await render(entry);
     <Content>
         components={{h1: ProjectHighlightSection}}
     </Content>
+    <section>
+        <h1>Screenshots</h1>
+            
+    </section>
+    <section>
+        <h1>The Technical Details</h1>
+    </section>
 
     <script is:inline src="/js/darkMode.js"></script>
     </main>
