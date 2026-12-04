@@ -37,7 +37,7 @@ title: "Projects"
 
          <div class="button-container">
             <ul>
-        {project.data.screenshots &&<li><a class="button" href="{{project.data.screenshots}}">View Screenshots</a></li>}
+        {project.data.featuredProject &&<li><a class="button" href={`/projects/${project.id}`}>View Project</a></li>}
         {project.data.codeLink &&<li><a class="button" href={project.data.codeLink}>Download Now</a></li>}
         </ul>
         </div>
