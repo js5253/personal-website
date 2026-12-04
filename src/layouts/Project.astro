@@ -1,0 +1,65 @@
+---
+import { getEntry, render } from "astro:content";
+// import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+const { frontmatter, title, subtitle, slots, id } = Astro.props;
+
+import ClientRouter from "astro/components/ClientRouter.astro";
+import Header from "../components/Header.astro";
+import ProjectHighlightSection from "../components/ProjectHighlightSection.astro";
+const entry = await getEntry('project', 'dict')
+// const processor = await createMarkdownProcessor()
+const { Content } = await render(entry);
+
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jose Sanchez</title>
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles_projectSite.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- prefetch all pages -->
+    <ClientRouter />
+</head>
+
+<body>
+    <div class="translucent">
+    <Header transition:persist/>
+    </div>
+    <main>
+        <a href="/projects">&larr; Return to all projects</a>
+    <header id="project-header">
+        <div>
+    <h3>{frontmatter.title}</h3>
+    <h4>{frontmatter.subtitle}</h4>
+    <div class="button-container">
+        {frontmatter.downloadLink && <button>Download</button>}
+        {frontmatter.codeLink && <button>View on GitHub</button>}
+        <span class="scroll-hint">keep scrolling to view details...</span>
+    </div>
+    </div>
+    <div id="project-screenshot"></div>
+</header>
+    <Content>
+        components={{h1: ProjectHighlightSection}}
+    </Content>
+    <section>
+        <h1>Screenshots</h1>
+            
+    </section>
+    <section>
+        <h1>The Technical Details</h1>
+    </section>
+
+    <script is:inline src="/js/darkMode.js"></script>
+    </main>
+</body>
+
+</html>
