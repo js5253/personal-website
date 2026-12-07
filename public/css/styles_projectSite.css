@@ -349,10 +349,9 @@ header {
 
     }
 
-    #project-header {
+    header#project-header {
         justify-content: space-between;
         flex-direction: row;
-        min-height: 70vh;
 
 
     }
@@ -370,8 +369,9 @@ header {
 
 #project-header {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: 2em;
+    min-height: 70vh;
     #project-screenshot {
         width: 100%;
         aspect-ratio: 1/1.2;
