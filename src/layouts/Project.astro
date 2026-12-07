@@ -6,7 +6,7 @@ const { frontmatter, title, subtitle, slots, id } = Astro.props;
 import ClientRouter from "astro/components/ClientRouter.astro";
 import Header from "../components/Header.astro";
 import ProjectHighlightSection from "../components/ProjectHighlightSection.astro";
-const entry = await getEntry('project', 'dict')
+const entry = await getEntry('project', frontmatter.title)
 // const processor = await createMarkdownProcessor()
 const { Content } = await render(entry);
 
