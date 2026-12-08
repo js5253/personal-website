@@ -13,3 +13,6 @@ highlights:
 codeLink: https://github.com/js5253/drp-rs
 
 ---
+# Countdown, pomodoro, or timer - it works the way you do
+# Easily-customizable via the web
+# 
