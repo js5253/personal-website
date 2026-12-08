@@ -25,8 +25,12 @@ const project = defineCollection({
         type: z.string(),
         subtitle: z.string().optional(),
         technologiesUsed: z.array(z.string()).optional(),
-        codeLink: z.string().optional(),
-        screenshots: z.array(z.string()).optional()
+        codeLink: z.url().optional(),
+        downloadLink: z.url().optional(),
+        // featured projects SHOULD have screenshots
+        screenshots: z.array(z.string()).optional(),
+        highlights: z.array(z.string()),
+        featuredProject: z.boolean().default(false),
     }),
 });
 
