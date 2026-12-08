@@ -248,6 +248,7 @@ header {
     padding: 1.5em 0;
 }
 .star {
+    z-index: -1;
     position: absolute;
     top: 25px;
     right: 0;
@@ -269,6 +270,7 @@ header {
 }
 
 .project {
+    z-index: 100;
     margin-bottom: 5px;
     padding: 15px 0;
     display: flex;

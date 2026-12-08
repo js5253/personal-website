@@ -7,6 +7,7 @@ import ClientRouter from "astro/components/ClientRouter.astro";
 import Header from "../components/Header.astro";
 import ProjectHighlightSection from "../components/ProjectHighlightSection.astro";
 const entry = await getEntry('project', frontmatter.title)
+if (!entry) throw new Error(`Failed to get entry ${frontmatter.title} for project page.`)
 // const processor = await createMarkdownProcessor()
 const { Content } = await render(entry);
 
@@ -37,21 +38,21 @@ const { Content } = await render(entry);
         <a href="/projects">&larr; Return to all projects</a>
     <header id="project-header">
         <div>
-    <h3>{frontmatter.title}</h3>
-    <h4>{frontmatter.subtitle}</h4>
+    <h3>{entry.data.title}</h3>
+    <h4>{entry.data.subtitle}</h4>
     <div class="button-container">
-        {frontmatter.downloadLink && <button>Download</button>}
-        {frontmatter.codeLink && <button>View on GitHub</button>}
+        {entry.data.downloadLink && <button>Download</button>}
+        {entry.data.codeLink && <button>View on GitHub</button>}
         <span class="scroll-hint">keep scrolling to view details...</span>
     </div>
     </div>
-    <div id="project-screenshot"></div>
+    <img id="project-screenshot" src={entry.data.screenshots && entry.data.screenshots[0]}/>
 </header>
     <Content>
         components={{h1: ProjectHighlightSection}}
     </Content>
     <section>
-        <h1>Screenshots</h1>
+        <h1>All Screenshots</h1>
             
     </section>
     <section>

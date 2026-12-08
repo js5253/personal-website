@@ -155,7 +155,6 @@ main {
 main h1 {
     background: rgba(from var(--background-color) r g b / 0.6);
     padding: 25px;
-    color: black;
     border-radius: 25px;
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.5);
     min-height: 300px;
@@ -167,6 +166,7 @@ main h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
 }
 
 h2 {
@@ -176,7 +176,7 @@ h2 {
 }
 
 h3 {
-    font-size: 9rem;
+    font-size: 5rem;
     font-weight: 400;
 }
 
@@ -185,7 +185,7 @@ h3 {
 }
 
 h4 {
-    font-size: 4rem;
+    font-size: 3rem;
     max-width: 1400px;
     font-weight: normal;
 }
@@ -348,6 +348,12 @@ header {
         transform: rotate(-1.5deg);
 
     }
+    h3 {
+        font-size: 7rem;
+    }
+    h4 {
+        font-size: 4rem;
+    }
 
     header#project-header {
         justify-content: space-between;
@@ -362,7 +368,7 @@ header {
         gap: 10px;
     }
     #project-screenshot {
-        height: 500px;
+        height: 500px   ;
 
     }
 }

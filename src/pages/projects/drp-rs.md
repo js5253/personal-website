@@ -12,7 +12,6 @@ highlights:
     - Something goes Here.
 codeLink: https://github.com/js5253/drp-rs
 ---
-# Uses Local TTS
-# Supports multiple document formats
-# More Screenshots
+# Works on multiple platforms
+# Share things from websites!
 # What are you waiting for? Download today.

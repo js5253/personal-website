@@ -3,6 +3,9 @@ layout: ../../layouts/Project.astro
 title: dict
 tags: projects
 subtitle: Desktop app that creates a spoken-text file from a PDF, ePub, or DOCX.
+screenshots:
+    - /screenshots/dict/homepage.png
+    - /screenshots/dict/onboarding.png
 type: independent
 technologiesUsed:
     - Tauri
@@ -18,5 +21,4 @@ featuredProject: true
 ---
 # Uses Local TTS
 # Supports multiple document formats
-# More Screenshots
 # What are you waiting for? Download today.
