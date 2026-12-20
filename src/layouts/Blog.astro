@@ -3,10 +3,10 @@ import { getEntry, render } from "astro:content";
 import ogs from "open-graph-scraper";
 import type { FurtherResearchResult } from "../types/OGSResultType";
 import Layout from "./Layout.astro";
-const { slug } = Astro.props;
-const entry = await getEntry("blog", slug);
+const { id } = Astro.props;
+const entry = await getEntry("blog", id);
 if (!entry)
-    throw new Error(`Failed to get entry ${slug} for blog page.`);
+    throw new Error(`Failed to get entry ${id} for blog page.`);
 
 const furtherResearch: Array<FurtherResearchResult> = [];
 
