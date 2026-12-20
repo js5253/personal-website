@@ -1,27 +1,35 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-title: "Work Experience"
-const experiences = await getCollection('workExperience');
+title: "Work Experience";
+const experiences = await getCollection("workExperience");
 ---
-<Layout title="Work Experience">
- <!-- @ts-expect-error random date error -->
-{experiences.sort((a, b) => (b.data.dateEnded - a.data.dateEnded)).map(experience => (
-<div class="job" id={experience.id}>
-    <h4>{experience.data.title}</h4>
-    {console.log(experience.data)}
-    <span class="experienceDate">{experience.data.dateStarted && experience.data.dateEnded && experience.data.dateStarted?.toLocaleString('en-US', {
-        year: 'numeric',
-        month: 'long'
-    })} - {experience.data.dateEnded?.toLocaleString('en-US', {
-        year: 'numeric',
-        month: 'long'
-    })}</span>
-    {experience.data.subtitle && <h5>{experience.data.subtitle}</h5>}
-    <ul set:html={experience.body}>
-        
-    </ul>
-</div>
 
-))}
+<Layout title="Work Experience">
+    <!-- @ts-expect-error random date error -->
+    {experiences
+        .sort((a, b) => b.data.dateEnded - a.data.dateEnded)
+        .map((experience) => (
+            <div class="job" id={experience.id}>
+                <h4>{experience.data.title}</h4>
+                {console.log(experience.data)}
+                <span class="experienceDate">
+                    {experience.data.dateStarted &&
+                        experience.data.dateEnded &&
+                        experience.data.dateStarted?.toLocaleString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                        })}{" "}
+                    -{" "}
+                    {experience.data.dateEnded?.toLocaleString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                    })}
+                </span>
+                {experience.data.subtitle && (
+                    <h5>{experience.data.subtitle}</h5>
+                )}
+                <ul set:html={experience.body} />
+            </div>
+        ))}
 </Layout>
