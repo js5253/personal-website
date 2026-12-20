@@ -3,14 +3,14 @@ import { getEntry, render } from "astro:content";
 import ogs from "open-graph-scraper";
 import type { FurtherResearchResult } from "../types/OGSResultType";
 import Layout from "./Layout.astro";
-const { frontmatter } = Astro.props;
-const entry = await getEntry("blog", frontmatter.title);
+const { slug } = Astro.props;
+const entry = await getEntry("blog", slug);
 if (!entry)
-    throw new Error(`Failed to get entry ${frontmatter.title} for blog page.`);
+    throw new Error(`Failed to get entry ${slug} for blog page.`);
 
 const furtherResearch: Array<FurtherResearchResult> = [];
 
-frontmatter.furtherResearch?.map(async (url: string) => {
+entry.data.furtherResearch?.map(async (url: string) => {
     const options = { url };
     try {
         const result = await ogs(options);
