@@ -26,7 +26,6 @@ const { Content } = await render(entry);
     <link rel="stylesheet" href="/css/styles_projectSite.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- prefetch all pages -->
     <ClientRouter />
 </head>
 
@@ -48,9 +47,7 @@ const { Content } = await render(entry);
     </div>
     <img id="project-screenshot" src={entry.data.screenshots && entry.data.screenshots[0]}/>
 </header>
-    <Content>
-        components={{h1: ProjectHighlightSection}}
-    </Content>
+    <Content />
     <section>
         <h1>All Screenshots</h1>
             

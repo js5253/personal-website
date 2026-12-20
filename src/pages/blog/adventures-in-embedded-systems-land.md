@@ -133,6 +133,7 @@ volatile AppState globalState = AppState::INIT;
 Likewise, the code for tasks looks like this:
 
 ```c
+
 xTaskCreate(tfInteraction, "InteractionTask", 1000, NULL, 3, &tInteraction);
 xTaskCreate(tfIMU, "IMUTask", 1000, NULL, 2, &tIMU);
 xTaskCreate(tfNetwork, "NetworkTask", 1000, NULL, 4, &tNetwork);
