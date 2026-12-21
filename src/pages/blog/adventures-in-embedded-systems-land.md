@@ -2,7 +2,7 @@
 title: Adventures in EmbeddedSystems-land
 subtitle: Creating a pomodoro timer (...like one of those on TikTok) with an ESP32.
 tags: blogs
-layout: ../../layouts/Blog.astro
+# layout: ../../layouts/Blog.astro
 relatedProject: pomodomo
 date: 11-06-2026
 templateEngineOverride: njk,md #
@@ -10,7 +10,7 @@ templateEngineOverride: njk,md #
   # - https://pages.cs.wisc.edu/~remzi/OSTEP/
   # - https://percepio.com/tag/rtos-101/
 ---
-
+# Adventures in EmbeddedSystems-land
 One of the things that surprises me about the technology we use is how cheap it
 has become, and how (relatively) powerful it is, especially when we look at it
 historically. The computer used to launch the Apollo mission achieved its goal
@@ -133,6 +133,7 @@ volatile AppState globalState = AppState::INIT;
 Likewise, the code for tasks looks like this:
 
 ```c
+
 xTaskCreate(tfInteraction, "InteractionTask", 1000, NULL, 3, &tInteraction);
 xTaskCreate(tfIMU, "IMUTask", 1000, NULL, 2, &tIMU);
 xTaskCreate(tfNetwork, "NetworkTask", 1000, NULL, 4, &tNetwork);
