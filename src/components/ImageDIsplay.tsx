@@ -1,3 +1,4 @@
+import Image from "astro/components/Image.astro";
 import { createEffect, createSignal, onSettled } from "solid-js"
 
 type ImageDisplayProps = {
@@ -17,7 +18,7 @@ export function ImageDisplay({images}: ImageDisplayProps) {
         }, 5000)
     })
     return <div class="image-viewer section">
-        {pageIndex() && <img src={images[pageIndex()]} />}
+        {pageIndex() && <Image src={images[pageIndex()]} />}
         <div class="image-controls">
             {images.map(_ => (
                 <span class="image-indicator">&middot;</span>
