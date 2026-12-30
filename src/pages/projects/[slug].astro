@@ -1,0 +1,87 @@
+---
+import { getEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { render } from "astro:content";
+import { ClientRouter } from "astro:transitions";
+import Header from "../../components/Header.astro";
+import ProjectHighlightSection from "../../components/ProjectHighlightSection.astro";
+import { ImageDisplay } from "../../components/ImageDIsplay";
+
+export const getStaticPaths = async () => {
+    const entries = await getCollection("project");
+
+    const paths = entries.map(entry => {
+        console.log(entry.id)
+        return {
+            params: {
+                slug: entry.id,
+                // props: {post: entry}
+            }
+        }
+    })
+    return paths;
+}
+
+const {slug} = Astro.params;
+console.log(slug);
+
+if (!slug) return "No slug found on URL."
+const entry = await getEntry("project", slug);
+
+if (!entry)
+    throw new Error(`Failed to get entry ${slug} for project page.`);
+
+const { Content } = await render(entry);
+
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jose Sanchez</title>
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles_projectSite.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- prefetch all pages -->
+    <ClientRouter />
+</head>
+
+<body>
+    <div class="translucent">
+    <Header transition:persist/>
+    </div>
+    <main>
+        <a href="/projects">&larr; Return to all projects</a>
+    <header id="project-header">
+        <div>
+    <h3>{entry.data.title}</h3>
+    <h4>{entry.data.subtitle}</h4>
+    <div class="button-container">
+        {entry.data.downloadLink && <button>Download</button>}
+        {entry.data.codeLink && <button>View on GitHub</button>}
+        <span class="scroll-hint">keep scrolling to view details...</span>
+    </div>
+    </div>
+    <img id="project-screenshot" src={entry.data.screenshots && entry.data.screenshots[0]}/>
+</header>
+    
+    <Content />
+    {entry.data.screenshots && <ProjectHighlightSection heading="All Screenshots">
+        <ImageDisplay client:only images={entry.data.screenshots ?? []} />
+    </ProjectHighlightSection>}
+    {entry.data.relatedBlog && <section>
+        <h1><a href={`/blog/${entry.data.relatedBlog}`}>Read more about this project</a></h1>
+    </section>}
+
+    <script is:inline src="/js/darkMode.js"></script>
+    </main>
+</body>
+
+</html>

@@ -9,24 +9,29 @@ import { z } from 'astro/zod';
 
 // 4. Define a `loader` and `schema` for each collection
 const blog = defineCollection({
-    loader: glob({ base: './src/pages/blog', pattern: '**/*.{md,mdx}' }),
+    loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
     schema: z.object({
         title: z.string(),
-        subtitle: z.string(),
+        subtitle: z.string().optional(),
         date: z.coerce.date().optional(),
         furtherResearch: z.array(z.url()).optional()
     }),
 });
 
 const project = defineCollection({
-    loader: glob({ base: './src/pages/projects', pattern: '**/*.{md,mdx}' }),
+    loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
     schema: z.object({
         title: z.string(),
         type: z.string(),
         subtitle: z.string().optional(),
         technologiesUsed: z.array(z.string()).optional(),
-        codeLink: z.string().optional(),
-        screenshots: z.array(z.string()).optional()
+        codeLink: z.url().optional(),
+        downloadLink: z.url().optional(),
+        // featured projects SHOULD have screenshots
+        screenshots: z.array(z.string()).optional(),
+        highlights: z.array(z.string()),
+        featuredProject: z.boolean().default(false),
+        relatedBlog: z.string().optional()
     }),
 });
 
