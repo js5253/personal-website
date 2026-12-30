@@ -1,14 +1,36 @@
 ---
-import { getEntry, render } from "astro:content";
-// import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-const { frontmatter, title, subtitle, slots, id } = Astro.props;
+import { getEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { render } from "astro:content";
+import { ClientRouter } from "astro:transitions";
+import Header from "../../components/Header.astro";
+import ProjectHighlightSection from "../../components/ProjectHighlightSection.astro";
 
-import ClientRouter from "astro/components/ClientRouter.astro";
-import Header from "../components/Header.astro";
-import ProjectHighlightSection from "../components/ProjectHighlightSection.astro";
-const entry = await getEntry('project', frontmatter.title)
-if (!entry) throw new Error(`Failed to get entry ${frontmatter.title} for project page.`)
-// const processor = await createMarkdownProcessor()
+export const getStaticPaths = async () => {
+    const entries = await getCollection("project");
+
+    const paths = entries.map(entry => {
+        console.log(entry.id)
+        return {
+            params: {
+                slug: entry.id,
+                // props: {post: entry}
+            }
+        }
+    })
+    return paths;
+}
+
+const {slug} = Astro.params;
+console.log(slug);
+
+if (!slug) return "No slug found on URL."
+const entry = await getEntry("project", slug);
+
+if (!entry)
+    throw new Error(`Failed to get entry ${slug} for project page.`);
+
 const { Content } = await render(entry);
 
 ---
@@ -26,6 +48,7 @@ const { Content } = await render(entry);
     <link rel="stylesheet" href="/css/styles_projectSite.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- prefetch all pages -->
     <ClientRouter />
 </head>
 
@@ -47,7 +70,9 @@ const { Content } = await render(entry);
     </div>
     <img id="project-screenshot" src={entry.data.screenshots && entry.data.screenshots[0]}/>
 </header>
-    <Content />
+    <Content>
+        components={{h1: ProjectHighlightSection}}
+    </Content>
     <section>
         <h1>All Screenshots</h1>
             

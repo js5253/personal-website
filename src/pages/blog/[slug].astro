@@ -1,73 +1,73 @@
 ---
-import type { GetStaticPaths } from "astro";
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
 import ogs from "open-graph-scraper";
-import type { FurtherResearchResult } from "..//../types/OGSResultType";
 import Layout from "../../layouts/Layout.astro";
+import type { FurtherResearchResult } from "../../types/OGSResultType";
 import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
 
 export const getStaticPaths = (async () => {
     const entries = await getCollection("blog");
 
-    const paths = entries.map(entry => (
-        {
+    const paths = entries.map((entry) => {
+        console.log(entry.id);
+        return {
             params: {
-                slug: decodeURI(entry.id)
-            }
-        }
-    ));
-    console.log(paths);
+                slug: decodeURI(entry.id),
+            },
+        };
+    });
     return paths;
 }) satisfies GetStaticPaths;
 
+const { slug } = Astro.params;
+if (!slug) throw new Error("No ID for blog post");
 
-const { slug } = Astro.props;
+const entry = await getEntry("blog", slug);
+if (!entry) throw new Error(`Failed to get entry ${slug} for blog page.`);
 
-console.log(Astro.props)
-const entry = getEntry("blog", slug);
-if (!entry)
-    throw new Error(`Failed to get entry ${slug} for blog page.`);
+const furtherResearch: Array<FurtherResearchResult> = await Promise.all((
+    entry.data.furtherResearch ?? [].map((async (url: string) => {
+        const options = { url };
+        try {
+            const {result, error } = await ogs(options);
+            console.log(result)
+            if (error) {
+                throw new Error("OGS fetch failed :(");
+            } 
 
-const furtherResearch: Array<FurtherResearchResult> = [];
-
-entry.data.furtherResearch?.map(async (url: string) => {
-    const options = { url };
-    try {
-        const result = await ogs(options);
-        if (result.error) {
-            throw new Error();
-        } else {
-            const details = result.response as any;
-            furtherResearch.push({
-                title: details.ogTitle,
-                description: details.ogDescription,
+                const details = result as any;
+                return {
+                    title: details.ogTitle,
+                    description: details.ogDescription,
+                    url,
+                }
+        } catch {
+            return {
                 url,
-            });
+                title: url,
+                description: url,
+            };
         }
-    } catch (e) {
-        furtherResearch.push({
-            url,
-            title: url,
-            description: url,
-        });
-    }
-});
-console.log(furtherResearch);
-
+    
+    }))
+))
+const { Content } = await render(entry);
 ---
 
 <Layout>
     <h3>{entry.data.title}</h3>
     <h4>{entry.data.subtitle}</h4>
-    <slot />
+    <Content />
 
     <div class="post-end">&middot; &middot; &middot;</div>
     {entry.data.furtherResearch && (
         <>
             <h3>Further Reading</h3>
             <ul>
-                {entry.data.furtherResearch?.map((link) => {
-                    return <a href={link}>{link}</a>;
+                {furtherResearch.map((link) => {
+                    return <a href={link.url}>{link.title}</a>;
                 })}
             </ul>
         </>

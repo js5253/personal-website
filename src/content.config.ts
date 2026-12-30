@@ -9,7 +9,7 @@ import { z } from 'astro/zod';
 
 // 4. Define a `loader` and `schema` for each collection
 const blog = defineCollection({
-    loader: glob({ base: './src/pages/blog', pattern: '**/*.{md,mdx}' }),
+    loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
     schema: z.object({
         title: z.string(),
         subtitle: z.string(),
@@ -19,7 +19,7 @@ const blog = defineCollection({
 });
 
 const project = defineCollection({
-    loader: glob({ base: './src/pages/projects', pattern: '**/*.{md,mdx}' }),
+    loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
     schema: z.object({
         title: z.string(),
         type: z.string(),
