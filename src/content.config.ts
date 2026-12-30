@@ -12,7 +12,7 @@ const blog = defineCollection({
     loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
     schema: z.object({
         title: z.string(),
-        subtitle: z.string(),
+        subtitle: z.string().optional(),
         date: z.coerce.date().optional(),
         furtherResearch: z.array(z.url()).optional()
     }),
@@ -31,6 +31,7 @@ const project = defineCollection({
         screenshots: z.array(z.string()).optional(),
         highlights: z.array(z.string()),
         featuredProject: z.boolean().default(false),
+        relatedBlog: z.string().optional()
     }),
 });
 

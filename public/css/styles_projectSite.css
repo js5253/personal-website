@@ -29,14 +29,25 @@
 }
 
 .project-highlight {
-    height: 80vh;
-    margin: 30px 0;
-    color: black;
-    padding: 3em;
+    color: var(--text-color);
+    background: rgba(from var(--background-color) r g b / 0.6);
+    padding: 25px;
     border-radius: 25px;
-    background-color: color-mix(in srgb, var(--grid-color), black 32%);
-    
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+    min-height: 300px;
+    color: var(--text-color);
+
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
+    
 
 html {
     scroll-behavior: smooth;
@@ -150,23 +161,6 @@ main {
     display: flex;
     flex-direction: column;
     gap: 12px;
-}
-
-main h1, .section {
-    background: rgba(from var(--background-color) r g b / 0.6);
-    padding: 25px;
-    border-radius: 25px;
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.5);
-    min-height: 300px;
-    color: var(--text-color);
-
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
 }
 
 h2 {
@@ -420,26 +414,45 @@ pre {
     width: 100%;
     display: flex;
     flex-direction: column;
-    min-height: 400px;
-    background-color: color-mix(in srgb, var(--grid-color), black 32%);
+    height: 600px;
     gap: 8px;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    font-size: 24px;
+
     button {
         background-color: transparent;
         border: none;
+        color: var(--text-color);
     }
     img {
         aspect-ratio: 1/1;
-        min-height: 500px;
+        height: 500px;
     }
     .image-indicator {
-        color:black;
+        font-size: 40px;
+        color: rgba(from var(--text-color) r g b / 0.6);
         &.active {
-            color: gray;
+            color: var(--text-color);
         }
     }
+    .image-chud {
+        flex-direction: row;
+    }
     .image-controls {
+        display: flex;
+        gap: 4px;
+        margin: 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        /* flex-direction: column; */
         padding: 8px;
-        background-color: white;
+        color: var(--text-color);
+        background-color: transparent;
+        border: solid var(--text-color) 2px;
         box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
         border-radius: 50px;
 

@@ -21,6 +21,9 @@ title: "Projects";
             a.data.featuredProject ? a : b;
         })
         .reverse()
+        // .sort((a, b) => {
+        //     a.data.date - b.data.date ? a : b
+        // })
         .map((project) => (
             <div
                 class="project"

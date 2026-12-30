@@ -71,17 +71,14 @@ const { Content } = await render(entry);
     </div>
     <img id="project-screenshot" src={entry.data.screenshots && entry.data.screenshots[0]}/>
 </header>
-    <Content>
-        components={{h1: ProjectHighlightSection}}
-    </Content>
-    <section>
-        <h1>All Screenshots</h1>
+    
+    <Content />
+    {entry.data.screenshots && <ProjectHighlightSection heading="All Screenshots">
         <ImageDisplay client:only images={entry.data.screenshots ?? []} />
-            
-    </section>
-    <section>
-        <h1>The Technical Details</h1>
-    </section>
+    </ProjectHighlightSection>}
+    {entry.data.relatedBlog && <section>
+        <h1><a href={`/blog/${entry.data.relatedBlog}`}>Read more about this project</a></h1>
+    </section>}
 
     <script is:inline src="/js/darkMode.js"></script>
     </main>

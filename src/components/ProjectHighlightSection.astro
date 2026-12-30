@@ -1,4 +1,7 @@
-<!-- const { frontmatter, title, subtitle, slots } = Astro.props; -->
+---
+const { heading } = Astro.props;
+---
 <section class="project-highlight">
+    <h1>{heading}</h1>
     <slot />
 </section>
