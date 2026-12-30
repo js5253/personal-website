@@ -6,6 +6,7 @@ import { render } from "astro:content";
 import { ClientRouter } from "astro:transitions";
 import Header from "../../components/Header.astro";
 import ProjectHighlightSection from "../../components/ProjectHighlightSection.astro";
+import { ImageDisplay } from "../../components/ImageDIsplay";
 
 export const getStaticPaths = async () => {
     const entries = await getCollection("project");
@@ -75,6 +76,7 @@ const { Content } = await render(entry);
     </Content>
     <section>
         <h1>All Screenshots</h1>
+        <ImageDisplay client:only images={entry.data.screenshots ?? []} />
             
     </section>
     <section>

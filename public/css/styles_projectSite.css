@@ -152,7 +152,7 @@ main {
     gap: 12px;
 }
 
-main h1 {
+main h1, .section {
     background: rgba(from var(--background-color) r g b / 0.6);
     padding: 25px;
     border-radius: 25px;
@@ -415,4 +415,33 @@ pre {
     text-align: right;
     display: block;
     font-style: italic;
+}
+.image-viewer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    background-color: color-mix(in srgb, var(--grid-color), black 32%);
+    gap: 8px;
+    button {
+        background-color: transparent;
+        border: none;
+    }
+    img {
+        aspect-ratio: 1/1;
+        min-height: 500px;
+    }
+    .image-indicator {
+        color:black;
+        &.active {
+            color: gray;
+        }
+    }
+    .image-controls {
+        padding: 8px;
+        background-color: white;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        border-radius: 50px;
+
+    }
 }
